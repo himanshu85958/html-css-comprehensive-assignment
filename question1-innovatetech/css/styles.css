@@ -1,0 +1,386 @@
+/* ==========================================================================
+   CSS Reset/Normalize
+   ========================================================================== */
+*, *::before, *::after {
+    /* Required box model mastery */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+/* Base body styles for typography and layout structure */
+body {
+    font-family: sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f7fa;
+}
+
+/* ==========================================================================
+   CSS Custom Properties (optional but good practice)
+   ========================================================================== */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --header-bg: #fff;
+    --footer-bg: #212529;
+    --text-light: #f8f9fa;
+    --spacing-md: 1.5rem;
+    --spacing-sm: 1rem;
+}
+
+/* ==========================================================================
+   Page Layout (Grid for overall structure)
+   ========================================================================== */
+.page-layout {
+    display: grid;
+    /* Required grid template areas */
+    grid-template-areas:
+        "header"
+        "main"
+        "footer";
+    grid-template-rows: auto 1fr auto; /* header (auto), main (fill), footer (auto) */
+    min-height: 100vh;
+}
+
+header { grid-area: header; }
+main { grid-area: main; }
+footer { grid-area: footer; }
+
+
+/* ==========================================================================
+   Base Styles (Typography and common elements)
+   ========================================================================== */
+h1, h2, h3 {
+    margin-bottom: var(--spacing-sm);
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.5rem; }
+
+section {
+    padding: 2rem var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.btn {
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s;
+    border: 2px solid transparent;
+}
+
+.btn.primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn.secondary {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn.primary:hover { background-color: #0056b3; }
+.btn.secondary:hover { background-color: rgba(0, 123, 255, 0.1); }
+
+
+/* ==========================================================================
+   Navigation (Flexbox Required)
+   ========================================================================== */
+header {
+    /* Flexbox for layout */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    background-color: var(--header-bg);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    /* Fixed header requirement */
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Custom property needed for padding-top adjustment */
+    --header-height: 4rem; 
+}
+
+/* Child selector for navigation menu */
+header nav > ul {
+    list-style: none;
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+header nav a {
+    text-decoration: none;
+    color: #333;
+    padding: 0.5rem;
+    /* Pseudo-class for hover effect */
+    transition: color 0.3s;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: var(--primary-color);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Using a custom class for the CTA button style */
+.cta-button {
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 4px;
+    font-weight: bold;
+    display: inline-block;
+    transition: background-color 0.3s;
+    background-color: var(--primary-color);
+    color: white;
+}
+
+
+/* ==========================================================================
+   Page Sections
+   ========================================================================== */
+main {
+    /* Offset main content for fixed header */
+    padding-top: calc(var(--header-height, 4rem) + 1px);
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    text-align: center;
+    padding-top: 5rem;
+    background-color: #e9ecef;
+}
+
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    margin: var(--spacing-md) 0;
+}
+
+.hero-actions {
+    margin-top: var(--spacing-md);
+    /* Relative positioning for button placement context */
+    position: relative; 
+}
+
+
+/* --- Services Section (Grid Required) --- */
+.service-grid {
+    /* CSS Grid for card layout */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+}
+
+.service-card {
+    background-color: white;
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    position: relative;
+}
+
+.service-card h3 {
+    color: var(--primary-color);
+}
+
+/* --- UPDATED: Styling for the Emoji/Text Icon --- */
+.service-icon {
+    display: inline-block;
+    font-size: 3rem; /* Large text size for the icon */
+    margin-bottom: 0.5rem;
+    padding: 0.5rem;
+    background-color: #e6f0ff; /* Light blue background */
+    border-radius: 50%;
+    width: 6rem; /* Ensure circular background is consistent */
+    height: 6rem;
+    line-height: 5rem; /* Center the emoji vertically */
+}
+/* --- END UPDATED ICON STYLING --- */
+
+
+/* --- About Preview Section --- */
+.statistics {
+    display: flex;
+    justify-content: space-around;
+    padding: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.statistics dt {
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.statistics dd {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-inline-start: 0; /* Resetting default margin */
+}
+
+/* --- Team Section (Flexbox) --- */
+.team-cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+.team-member {
+    flex-basis: 250px;
+    text-align: center;
+    padding: var(--spacing-sm);
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+.advanced-form fieldset {
+    border: 1px solid #ddd;
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+    border-radius: 6px;
+}
+
+.advanced-form legend {
+    font-weight: bold;
+    font-size: 1.2rem;
+    padding: 0 0.5rem;
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-sm);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+}
+
+.advanced-form input[type="text"],
+.advanced-form input[type="email"],
+.advanced-form input[type="tel"],
+.advanced-form select,
+.advanced-form textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    /* Attribute selector for form styling */
+    transition: border-color 0.3s;
+}
+
+.advanced-form input:focus,
+.advanced-form textarea:focus,
+.advanced-form select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+.form-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: flex-end;
+}
+
+/* ==========================================================================
+   Footer (Flexbox Required)
+   ========================================================================== */
+footer {
+    /* Flexbox for content distribution */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: var(--spacing-md);
+    background-color: var(--footer-bg);
+    color: var(--text-light);
+    text-align: center;
+}
+
+footer h4 {
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+footer a {
+    color: #adb5bd;
+    text-decoration: none;
+    transition: color 0.3s;
+    display: block; /* Makes social links easier to click */
+}
+
+footer a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    flex-basis: 100%;
+    margin-top: var(--spacing-sm);
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* ==========================================================================
+   Responsive Design (Mobile-first approach, min-width breakpoints)
+   ========================================================================== */
+
+/* Mobile styles are the default (already above) */
+
+/* Tablet Breakpoint (768px) */
+@media (min-width: 768px) {
+    header {
+        /* No change needed */
+    }
+
+    .hero-section h1 {
+        font-size: 3.5rem;
+    }
+
+    .team-cards-container {
+        justify-content: space-between;
+    }
+}
+
+/* Desktop Breakpoint (1024px) */
+@media (min-width: 1024px) {
+    .hero-section {
+        padding: 5rem 10rem;
+    }
+
+    footer {
+        justify-content: space-between;
+        padding-left: 5rem;
+        padding-right: 5rem;
+        text-align: left;
+    }
+
+    .copyright {
+        text-align: center;
+    }
+}

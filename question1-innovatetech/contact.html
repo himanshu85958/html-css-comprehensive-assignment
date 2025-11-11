@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - InnovateTech Solutions</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-layout">
+    <header>
+        <div class="logo">InnovateTech Solutions</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="cta-button">Get Started</a>
+    </header>
+
+    <main>
+        <h1>Get in Touch</h1>
+
+        <section class="contact-info-section">
+            <h2>Our Details</h2>
+            <address>
+                InnovateTech Solutions HQ<br>
+                123 Innovation Drive, Suite 500<br>
+                Tech City, CA 90210
+            </address>
+            <p>Call us: <a href="tel:+15551234567">(555) 123-4567</a></p>
+            <p>Email us: <a href="mailto:sales@innovatetech.com">sales@innovatetech.com</a></p>
+
+            <table class="office-hours">
+                <caption>Office Hours of Operation</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Hours</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row">Monday - Friday</th>
+                        <td>9:00 AM - 5:00 PM (IST)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Saturday</th>
+                        <td>10:00 AM - 2:00 PM (IST)</td>
+                    </tr>
+                    <tr>
+                        <th scope="row">Sunday</th>
+                        <td>Closed</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="contact-form-section">
+            <h2>Send Us an Inquiry</h2>
+            <form action="#" method="POST" class="advanced-form">
+                
+                <fieldset>
+                    <legend>Personal Information</legend>
+                    <div class="form-group">
+                        <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+                        <input type="text" id="full-name" name="full-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email <span aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="company">Company/Organization</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Inquiry Details</legend>
+                    <div class="form-group">
+                        <label for="service-interest">Service Interest</label>
+                        <select id="service-interest" name="service-interest">
+                            <option value="web-dev">Web Development</option>
+                            <option value="mobile-apps">Mobile Apps</option>
+                            <option value="consulting">Consulting</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group radio-group">
+                        <p>Project Timeline</p>
+                        <label><input type="radio" name="timeline" value="asap"> ASAP</label>
+                        <label><input type="radio" name="timeline" value="1-3months"> 1-3 months</label>
+                        <label><input type="radio" name="timeline" value="3-6months"> 3-6 months</label>
+                        <label><input type="radio" name="timeline" value="6+months"> 6+ months</label>
+                    </div>
+
+                    <div class="form-group range-slider">
+                        <label for="budget">Budget Range: $<span id="budget-value">5,000</span></label>
+                        <input type="range" id="budget" name="budget" min="5000" max="100000" step="5000" value="5000">
+                    </div>
+                    
+                    <div class="form-group checkbox-group">
+                        <p>Project Type</p>
+                        <label><input type="checkbox" name="project-type" value="new-website"> New Website</label>
+                        <label><input type="checkbox" name="project-type" value="redesign"> Redesign</label>
+                        <label><input type="checkbox" name="project-type" value="mobile-app"> Mobile App</label>
+                        <label><input type="checkbox" name="project-type" value="e-commerce"> E-commerce</label>
+                        <label><input type="checkbox" name="project-type" value="other-type"> Other</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Message</legend>
+                    <div class="form-group">
+                        <label for="project-description">Project Description <span aria-hidden="true">*</span></label>
+                        <textarea id="project-description" name="project-description" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="file-upload">File Upload (Documents only)</label>
+                        <input type="file" id="file-upload" name="file-upload" accept="application/pdf, .doc, .docx, application/vnd.ms-excel, .xls, .xlsx">
+                    </div>
+                    <div class="form-group radio-group">
+                        <p>Preferred Contact Method</p>
+                        <label><input type="radio" name="contact-method" value="email" checked> Email</label>
+                        <label><input type="radio" name="contact-method" value="phone"> Phone</label>
+                        <label><input type="radio" name="contact-method" value="video-call"> Video Call</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Terms</legend>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" name="terms-agree" value="yes" required>
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> <span aria-hidden="true">*</span>
+                        </label>
+                        <label>
+                            <input type="checkbox" name="newsletter-subscribe" value="yes">
+                            Subscribe to our newsletter
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn primary">Submit Inquiry</button>
+                    <button type="reset" class="btn secondary">Reset Form</button>
+                </div>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <h4>Contact Us</h4>
+            <p>Email: <a href="mailto:info@innovatetech.com">info@innovatetech.com</a></p>
+            <p>Phone: (555) 123-4567</p>
+        </div>
+        <div class="social-links">
+            <h4>Follow Us</h4>
+            <a href="https://twitter.com/placeholder" target="_blank">Twitter</a>
+            <a href="https://linkedin.com/placeholder" target="_blank">LinkedIn</a>
+        </div>
+        <p class="copyright">&copy; 2025 InnovateTech Solutions. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // JS for range slider label update (optional, but good for UX)
+        const budgetSlider = document.getElementById('budget');
+        const budgetValue = document.getElementById('budget-value');
+        if (budgetSlider && budgetValue) {
+            budgetSlider.addEventListener('input', (event) => {
+                budgetValue.textContent = new Intl.NumberFormat('en-US').format(event.target.value);
+            });
+        }
+    </script>
+</body>
+</html>
